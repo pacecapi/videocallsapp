@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Calls MVP</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>Video Calls MVP</h1>
+        <p>
+          A minimal WebRTC demo with manual signaling. Open this page in two tabs
+          or browsers to place a call.
+        </p>
+      </header>
+
+      <section class="app__videos">
+        <div class="video-card">
+          <h2>Local</h2>
+          <video id="localVideo" autoplay playsinline muted></video>
+        </div>
+        <div class="video-card">
+          <h2>Remote</h2>
+          <video id="remoteVideo" autoplay playsinline></video>
+        </div>
+      </section>
+
+      <section class="app__controls">
+        <div class="controls">
+          <button id="startButton" class="primary">Start camera</button>
+          <button id="offerButton" disabled>Create offer</button>
+          <button id="answerButton" disabled>Create answer</button>
+          <button id="setRemoteButton" disabled>Set remote description</button>
+          <button id="hangupButton" disabled class="danger">Hang up</button>
+        </div>
+        <p id="status" class="status">Idle. Start your camera to begin.</p>
+      </section>
+
+      <section class="app__signaling">
+        <div class="signaling-panel">
+          <h3>Local description (copy to peer)</h3>
+          <textarea id="localDescription" readonly></textarea>
+          <button id="copyLocalButton" class="secondary" disabled>
+            Copy local description
+          </button>
+        </div>
+        <div class="signaling-panel">
+          <h3>Remote description (paste from peer)</h3>
+          <textarea id="remoteDescription" placeholder="Paste remote offer or answer"></textarea>
+        </div>
+      </section>
+
+      <footer class="app__footer">
+        <h3>How it works</h3>
+        <ol>
+          <li>Open this page in two tabs (Caller and Callee).</li>
+          <li>Click <strong>Start camera</strong> in both tabs.</li>
+          <li>Caller clicks <strong>Create offer</strong> and shares the local description.</li>
+          <li>Callee pastes it in <strong>Remote description</strong> and clicks <strong>Set remote description</strong>.</li>
+          <li>Callee clicks <strong>Create answer</strong> and sends it back.</li>
+          <li>Caller pastes the answer and clicks <strong>Set remote description</strong>.</li>
+        </ol>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
